@@ -55,6 +55,22 @@ cd rsi-bench
 pip install -r requirements.txt
 ```
 
+## Run a learning solver on your own examples
+
+The optional skill-transfer runner fits the [gated v4 list-program solver](https://github.com/sunghunkwag/gated-self-improvement/tree/a3ede79f09a14674382759297bb234d9faa46529/src/rsi_v4) and checks its predictions against answers withheld from search. It runs locally on byte lists of up to 24 elements.
+
+From the RSI-Bench checkout, install its requirements above, then run:
+
+```bash
+git clone https://github.com/sunghunkwag/gated-self-improvement.git
+git -C gated-self-improvement checkout a3ede79f09a14674382759297bb234d9faa46529
+PYTHONPATH=gated-self-improvement/src python -m rsi_bench.skill_transfer examples/list_transfer_case.json
+```
+
+In PowerShell, set `$env:PYTHONPATH = "gated-self-improvement/src"` and run the same `python -m` command. The included fixture illustrates a successful transfer: the learner discovers a sort-then-difference operation and uses it twice in a longer program. This hand-picked example shows how to read the output. For performance across unselected tasks, see the [engine's paired experiments](https://github.com/sunghunkwag/gated-self-improvement#skill-transfer).
+
+To use your own task, replace the public `examples` and private `holdout` pairs in the JSON. Optional `training` and `validation` contain separate tasks with their own `train` and `test` pairs. The report gives the inferred program, predictions and exact matches for both the learned library and the same solver with its library cleared. Both final searches use the same step cap. The report lists the learner's preparation cost separately.
+
 ## Quick Start
 
 ```python
