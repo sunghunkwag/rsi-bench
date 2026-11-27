@@ -10,6 +10,16 @@ An open-source benchmark framework for evaluating Recursive Self-Improvement (RS
 
 ---
 
+## Request a paid evaluation
+
+Does your agent mark a task complete when it returns the wrong answer? Request a review of one task in your public repository. The review compares the agent’s completion flag with a separate check of its output. Deliverables are a table of agreements and mismatches, a command to reproduce the run at a pinned revision, and a short explanation of what the check can establish.
+
+In the [six-task arithmetic example](https://github.com/sunghunkwag/rsi-bench/blob/13af2d0f36c5a293d2b6b236b871888479c1b143/examples/verified_goal_generation.py), both systems reported success on every task. Checking the answers against the fixtures confirmed **6 of 6** for the system that added the numbers and **0 of 6** for the one that always returned −1.
+
+[Request a quote by email](mailto:sunghunkwag@gmail.com?subject=RSI-Bench%20evaluation%20quote&body=Public%20repository%20and%20revision%3A%20%0ATask%20to%20check%3A%20%0AExpected%20output%3A%20). Include the public repository, revision, and one example of a correct outcome. Scope, fee, and delivery date are agreed before work begins.
+
+To fund the open benchmark directly, [sponsor the research on GitHub](https://github.com/sponsors/sunghunkwag).
+
 ## Why This Exists
 
 Recursive Self-Improvement is widely discussed in AI safety and capability research, but there is no standardized way to measure it. Existing benchmarks evaluate static capabilities — reasoning, coding, math — but none target the *dynamic capacity of a system to improve its own processes*.
