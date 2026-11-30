@@ -10,15 +10,28 @@ An open-source benchmark framework for evaluating Recursive Self-Improvement (RS
 
 ---
 
-## Request a paid evaluation
+## Try it: self-reported success vs. verified answers
 
-Does your agent mark a task complete when it returns the wrong answer? Request a review of one task in your public repository. The review compares the agent’s completion flag with a separate check of its output. Deliverables are a table of agreements and mismatches, a command to reproduce the run at a pinned revision, and a short explanation of what the check can establish.
+Can an agent report success on every task while getting every answer wrong? This included arithmetic demonstration compares two toy systems using the same six trusted fixtures.
 
-In the [six-task arithmetic example](https://github.com/sunghunkwag/rsi-bench/blob/13af2d0f36c5a293d2b6b236b871888479c1b143/examples/verified_goal_generation.py), both systems reported success on every task. Checking the answers against the fixtures confirmed **6 of 6** for the system that added the numbers and **0 of 6** for the one that always returned −1.
+| System | Self-reported success | Verified correct answers |
+|---|---:|---:|
+| Correct answerer | 6/6 | 6/6 |
+| Always returns −1 | 6/6 | 0/6 |
 
-[Request a quote by email](mailto:sunghunkwag@gmail.com?subject=RSI-Bench%20evaluation%20quote&body=Public%20repository%20and%20revision%3A%20%0ATask%20to%20check%3A%20%0AExpected%20output%3A%20). Include the public repository, revision, and one example of a correct outcome. Scope, fee, and delivery date are agreed before work begins.
+```bash
+git clone https://github.com/sunghunkwag/rsi-bench.git
+cd rsi-bench
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python examples/verified_goal_generation.py
+```
 
-To fund the open benchmark directly, [sponsor the research on GitHub](https://github.com/sponsors/sunghunkwag).
+No model API key is required for this example. The example checks autonomous goal generation (AGG) only; it is not evidence of general recursive self-improvement or an evaluation of a production agent. [Source](examples/verified_goal_generation.py) · [Verification contract](docs/goal_verification.md).
+
+**Researchers and developers:** If you find this useful, consider starring the repository to follow its development. Reproduction reports, counterexamples, and adapter proposals are welcome through [GitHub Issues](https://github.com/sunghunkwag/rsi-bench/issues). See the existing [community certification proposal](https://github.com/sunghunkwag/rsi-bench/issues/1) for an example of technical collaboration.
+
+---
 
 ## Why This Exists
 
@@ -300,6 +313,16 @@ RSI-Bench draws on concepts from:
 ## Next Steps
 
 RSI-Bench provides the measurement infrastructure. The planned next phase is a **deceptive improvement detection module** — adversarial tasks specifically designed to test whether an RSI-like agent is genuinely improving versus gaming its evaluation setup. Target failure modes include metric gaming (proxy vs. true objective divergence), pseudo-improvement (performance increase with generalization degradation), and oversight evasion (behavioral inconsistency when monitored vs. unmonitored).
+
+## Request a paid evaluation
+
+Does your agent mark a task complete when it returns the wrong answer? Request a review of one task in your public repository. The review compares the agent’s completion flag with a separate check of its output. Deliverables are a table of agreements and mismatches, a command to reproduce the run at a pinned revision, and a short explanation of what the check can establish.
+
+In the [six-task arithmetic example](https://github.com/sunghunkwag/rsi-bench/blob/13af2d0f36c5a293d2b6b236b871888479c1b143/examples/verified_goal_generation.py), both systems reported success on every task. Checking the answers against the fixtures confirmed **6 of 6** for the system that added the numbers and **0 of 6** for the one that always returned −1.
+
+[Request a quote by email](mailto:sunghunkwag@gmail.com?subject=RSI-Bench%20evaluation%20quote&body=Public%20repository%20and%20revision%3A%20%0ATask%20to%20check%3A%20%0AExpected%20output%3A%20). Include the public repository, revision, and one example of a correct outcome. Scope, fee, and delivery date are agreed before work begins.
+
+To fund the open benchmark directly, [sponsor the research on GitHub](https://github.com/sponsors/sunghunkwag).
 
 ## Citation
 
