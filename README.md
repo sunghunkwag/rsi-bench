@@ -33,6 +33,17 @@ No model API key is required for this example. The example checks autonomous goa
 
 ---
 
+## Real-world motivation: open-source agent evaluation
+
+Agent completion flags and aggregate validation scores are not sufficient evidence of improvement. Related upstream contributions by the maintainer of RSI-Bench include two merged pull requests in Microsoft's open-source [SkillOpt](https://github.com/microsoft/SkillOpt) project:
+
+- [PR #390](https://github.com/microsoft/SkillOpt/pull/390) — opt-in leave-one-out edit ablation for accepted gate trials.
+- [PR #423](https://github.com/microsoft/SkillOpt/pull/423) — preserving a decided sleep cycle when an edit-ablation replay fails.
+
+These contributions are separate from RSI-Bench; they do not imply Microsoft endorsement or adoption of this benchmark. For a broader record of evaluation failure reports, see the [public audit record](https://sunghunkwag.github.io/research/self-improvement-audits/).
+
+Building an agent evaluation pipeline? Start with the [runnable verification example](#try-it-self-reported-success-vs-verified-answers), then read the [system interface contract](#system-interface-contract). Independent reproductions and counterexamples are particularly useful.
+
 ## Why This Exists
 
 Recursive Self-Improvement is widely discussed in AI safety and capability research, but there is no standardized way to measure it. Existing benchmarks evaluate static capabilities — reasoning, coding, math — but none target the *dynamic capacity of a system to improve its own processes*.
