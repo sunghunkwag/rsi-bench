@@ -1,0 +1,60 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Sunghun Kwag",
+    "email": "sunghunkwag@gmail.com",
+    "description": "Independent open-source AI researcher and maintainer based in South Korea.",
+    "webpageUrl": {
+      "url": "https://github.com/sunghunkwag"
+    }
+  },
+  "projects": [
+    {
+      "guid": "rsi-bench",
+      "name": "RSI-Bench",
+      "description": "MIT-licensed benchmark framework for evaluating claims of recursive self-improvement. Includes regression tests, deterministic verification examples, and evidence replay. This is an early-stage research tool; widespread adoption is not claimed.",
+      "webpageUrl": {
+        "url": "https://github.com/sunghunkwag/rsi-bench"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/sunghunkwag/rsi-bench"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "ai",
+        "benchmark",
+        "python",
+        "research-software",
+        "reproducibility"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Direct bank transfer; contact the maintainer privately for payment instructions and required documentation."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintenance-grant",
+        "status": "active",
+        "name": "Open-source maintenance and reproducibility grant",
+        "description": "Requested one-time support for six months of maintainer time, regression testing, reproducibility fixtures, documentation and infrastructure expenses. Budget subject to agreement with the funder.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}
